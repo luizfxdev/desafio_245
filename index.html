@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>A Jornada dos Hóbbits Perdidos</title>
+    <title>A Jornada dos Hobbits Perdidos</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
@@ -343,7 +343,7 @@
       }
 
       .map-cell.hobbit::before {
-        content: '🧙‍♂️';
+        content: '🧝🏻​';
         font-size: 18px;
         animation: rotate 3s linear infinite;
       }
@@ -821,12 +821,12 @@
             cell.dataset.node = i;
 
             if (i === 0) {
-              cell.innerHTML = '🏠';
-              cell.title = 'Condado (Início - Nó 0)';
+              cell.innerHTML = '🗺️';
+              cell.title = 'Início (Início - Nó 0)';
               cell.classList.add('start');
             } else if (i === size - 1) {
-              cell.innerHTML = '🏔️';
-              cell.title = 'Destino Final (Nó ' + i + ')';
+              cell.innerHTML = '🏠';
+              cell.title = 'O Condado (Nó ' + i + ')';
               cell.classList.add('destination');
             } else {
               cell.innerHTML = `📍<br><small>${i}</small>`;
@@ -964,9 +964,9 @@
 
             let stepText = '';
             if (i === 0) {
-              stepText = `🏠 Condado (Nó ${nodeIndex})`;
+              stepText = `💚 Destino (Nó ${nodeIndex})`;
             } else if (i === this.shortestPath.length - 1) {
-              stepText = `🏔️ Destino (Nó ${nodeIndex})`;
+              stepText = `🏠 Condado (Nó ${nodeIndex})`;
             } else {
               const prevNode = this.shortestPath[i - 1];
               const travelDays = this.currentMatrix[prevNode][nodeIndex];

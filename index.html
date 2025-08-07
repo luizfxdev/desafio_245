@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Jornada dos Hóbbits Perdidos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Crimson Text', serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f4c75 100%);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .background-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('./images/background.jpg') no-repeat;
+        opacity: 0.3;
+        animation: twinkle 4s ease-in-out infinite alternate;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .main-container {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: 100vh;
+        padding: 20px;
+        gap: 40px;
+      }
+
+      .left-panel {
+        flex: 0 0 480px;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 20px;
+        padding: 30px;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(212, 175, 55, 0.3);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        animation: slideInLeft 0.8s ease-out;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .left-panel::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      .right-space {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 1.2s ease-out 0.5s both;
+      }
+
+      .carousel-container {
+        width: 100%;
+        max-width: 600px;
+        height: 500px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        border: 2px solid rgba(212, 175, 55, 0.3);
+      }
+
+      .carousel-wrapper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .carousel-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        transform: scale(1.1);
+      }
+
+      .carousel-slide.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .placeholder-image {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .shire {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/shire.png') center/cover,
+          linear-gradient(135deg, #2d5a27, #4a7c59, #667c26);
+      }
+
+      .rivendell {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/rivendell.png') center/cover,
+          linear-gradient(135deg, #4a90e2, #7bb3f0, #a8d8ea);
+      }
+
+      .rohan {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/rohan.jpg') center/cover,
+          linear-gradient(135deg, #8b4513, #cd853f, #daa520);
+      }
+
+      .gondor {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/gondor.png') center/cover,
+          linear-gradient(135deg, #708090, #b0c4de, #f5f5f5);
+      }
+
+      .mordor {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/mordor.png') center/cover,
+          linear-gradient(135deg, #2f1b14, #8b0000, #dc143c);
+      }
+
+      .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 40px 30px 30px;
+        text-align: center;
+        color: white;
+      }
+
+      .image-overlay h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #d4af37;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        margin-bottom: 10px;
+        animation: titleGlow 2s ease-in-out infinite alternate;
+      }
+
+      .image-overlay p {
+        font-family: 'Crimson Text', serif;
+        font-size: 1.2rem;
+        font-style: italic;
+        color: #fff;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      }
+
+      .carousel-indicators {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 10;
+      }
+
+      .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .indicator.active {
+        background: #d4af37;
+        border-color: rgba(212, 175, 55, 0.5);
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      }
+
+      .indicator:hover {
+        background: rgba(212, 175, 55, 0.8);
+        transform: scale(1.2);
+      }
+
+      .carousel-controls {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 20px;
+        z-index: 10;
+      }
+
+      .carousel-btn {
+        width: 50px;
+        height: 50px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.7);
+        color: #d4af37;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(212, 175, 55, 0.3);
+      }
+
+      .carousel-btn:hover {
+        background: rgba(212, 175, 55, 0.2);
+        border-color: #d4af37;
+        transform: scale(1.1);
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      }
+
+      h1 {
+        font-family: 'Cinzel', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #d4af37;
+        text-align: center;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        animation: titleGlow 2s ease-in-out infinite alternate;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #b8860b;
+        font-style: italic;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+      }
+
+      .section {
+        margin-bottom: 25px;
+        padding: 20px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 15px;
+        border-left: 4px solid #d4af37;
+        transition: all 0.3s ease;
+      }
+
+      .section:hover {
+        background: rgba(212, 175, 55, 0.15);
+        transform: translateX(5px);
+      }
+
+      .section h2 {
+        font-family: 'Cinzel', serif;
+        color: #d4af37;
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Map Display */
+      .map-container {
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 2px solid rgba(212, 175, 55, 0.4);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .map-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+        gap: 6px;
+        max-width: 100%;
+        background: rgba(212, 175, 55, 0.05);
+        padding: 10px;
+        border-radius: 10px;
+      }
+
+      .map-cell {
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+        border: 2px solid #d4af37;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: #d4af37;
+        position: relative;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        min-height: 35px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .map-cell:hover {
+        transform: scale(1.15);
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        z-index: 5;
+      }
+
+      .map-cell.path {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        animation: pulse 1.2s infinite;
+        box-shadow: 0 0 15px rgba(39, 174, 96, 0.8);
+        color: #fff;
+        border-color: #27ae60;
+      }
+
+      .map-cell.hobbit {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        animation: bounce 0.8s infinite alternate;
+        border-color: #e74c3c;
+        z-index: 10;
+      }
+
+      .map-cell.hobbit::before {
+        content: '🧙‍♂️';
+        font-size: 18px;
+        animation: rotate 3s linear infinite;
+      }
+
+      .map-cell.start {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        border-color: #3498db;
+        color: #fff;
+      }
+
+      .map-cell.destination {
+        background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        border-color: #9b59b6;
+        color: #fff;
+      }
+
+      .button-container {
+        display: flex;
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 25px;
+        font-family: 'Cinzel', serif;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+      }
+
+      .btn:hover::before {
+        left: 100%;
+      }
+
+      .btn-generate {
+        background: linear-gradient(45deg, #9c27b0, #673ab7);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+      }
+
+      .btn-generate:hover {
+        background: linear-gradient(45deg, #ad42c4, #7e57c2);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+      }
+
+      .btn-calculate {
+        background: linear-gradient(45deg, #d4af37, #b8860b);
+        color: #000;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      }
+
+      .btn-calculate:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+      }
+
+      .btn-example {
+        background: linear-gradient(45deg, #2c5530, #1a3a1f);
+        color: #90ee90;
+        border: 2px solid #90ee90;
+      }
+
+      .btn-example:hover {
+        background: linear-gradient(45deg, #3a6b3f, #2d4a32);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(144, 238, 144, 0.3);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .result-container {
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(184, 134, 11, 0.1));
+        border: 2px solid #d4af37;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .result-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+        animation: rotate 4s linear infinite;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .result-container.calculating::before {
+        opacity: 1;
+      }
+
+      .result-text {
+        font-family: 'Cinzel', serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #d4af37;
+        z-index: 1;
+        position: relative;
+      }
+
+      .result-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .path-visualization {
+        margin-top: 15px;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+      }
+
+      .path-step {
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 3px;
+        background: rgba(212, 175, 55, 0.2);
+        border-radius: 20px;
+        color: #d4af37;
+        font-weight: bold;
+        animation: pathStep 0.5s ease-out;
+        animation-fill-mode: both;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(212, 175, 55, 0.3);
+        border-radius: 50%;
+        border-top-color: #d4af37;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      .journey-info {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+        border-left: 4px solid #d4af37;
+        display: none;
+      }
+
+      .journey-info h4 {
+        color: #d4af37;
+        margin-bottom: 10px;
+        font-family: 'Cinzel', serif;
+      }
+
+      /* Animações */
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes titleGlow {
+        from {
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        to {
+          text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+
+      @keyframes twinkle {
+        from {
+          opacity: 0.3;
+        }
+        to {
+          opacity: 0.7;
+        }
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      @keyframes bounce {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes pathStep {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .main-container {
+          flex-direction: column;
+          padding: 10px;
+          gap: 20px;
+        }
+
+        .left-panel {
+          flex: none;
+        }
+
+        .carousel-container {
+          height: 300px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .button-container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background with stars -->
+    <div class="background-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <!-- Left Panel -->
+      <div class="left-panel">
+        <h1>🧙‍♂️ A Jornada dos Hóbbits Perdidos</h1>
+        <p class="subtitle">Encontre o caminho mais rápido de volta ao Condado</p>
+
+        <div class="section">
+          <h2><i class="fas fa-map"></i> Mapa da Terra Média</h2>
+          <div class="map-container">
+            <div class="map-grid" id="mapGrid"></div>
+          </div>
+        </div>
+
+        <div class="button-container">
+          <button class="btn btn-calculate" id="startJourneyBtn"><i class="fas fa-route"></i> Calcular Rota</button>
+          <button class="btn btn-example" id="resetBtn"><i class="fas fa-refresh"></i> Resetar</button>
+        </div>
+
+        <div class="journey-info" id="journeyInfo">
+          <h4>🗺️ Caminho Encontrado:</h4>
+          <div class="path-visualization" id="pathSteps"></div>
+        </div>
+
+        <div class="result-container" id="resultContainer">
+          <div class="result-text">
+            <div>🏠 Dias para o Condado</div>
+            <div class="result-number" id="resultValue">-</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Space - Carousel -->
+      <div class="right-space">
+        <div class="carousel-container">
+          <div class="carousel-wrapper">
+            <div class="carousel-slide shire active">
+              <div class="placeholder-image">
+                <div class="image-overlay">
+                  <h3>O Condado</h3>
+                  <p>"Um lugar verde e agradável, onde sempre é primavera"</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-slide rivendell">
+              <div class="placeholder-image">
+                <div class="image-overlay">
+                  <h3>Valfenda</h3>
+                  <p>"A última casa acolhedora do lado oriental do mar"</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-slide rohan">
+              <div class="placeholder-image">
+                <div class="image-overlay">
+                  <h3>Rohan</h3>
+                  <p>"Terra dos Cavaleiros, onde o vento sopra livre"</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-slide gondor">
+              <div class="placeholder-image">
+                <div class="image-overlay">
+                  <h3>Gondor</h3>
+                  <p>"A cidade de pedra branca, última esperança dos homens"</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-slide mordor">
+              <div class="placeholder-image">
+                <div class="image-overlay">
+                  <h3>Mordor</h3>
+                  <p>"A terra sombria onde as sombras se escondem"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prevBtn">❮</button>
+            <button class="carousel-btn" id="nextBtn">❯</button>
+          </div>
+
+          <div class="carousel-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+            <div class="indicator" data-slide="4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      class HobbitJourney {
+        constructor() {
+          this.currentMatrix = this.generateFixedMatrix();
+          this.shortestPath = [];
+          this.shortestDistance = Infinity;
+          this.isAnimating = false;
+          this.currentSlide = 0;
+
+          this.initializeElements();
+          this.setupEventListeners();
+          this.renderMap();
+          this.startCarousel();
+        }
+
+        initializeElements() {
+          this.mapGrid = document.getElementById('mapGrid');
+          this.startJourneyBtn = document.getElementById('startJourneyBtn');
+          this.resetBtn = document.getElementById('resetBtn');
+          this.journeyInfo = document.getElementById('journeyInfo');
+          this.pathSteps = document.getElementById('pathSteps');
+          this.resultValue = document.getElementById('resultValue');
+          this.resultContainer = document.getElementById('resultContainer');
+          this.prevBtn = document.getElementById('prevBtn');
+          this.nextBtn = document.getElementById('nextBtn');
+          this.indicators = document.querySelectorAll('.indicator');
+        }
+
+        setupEventListeners() {
+          this.startJourneyBtn.addEventListener('click', () => this.startJourney());
+          this.resetBtn.addEventListener('click', () => this.reset());
+
+          this.prevBtn.addEventListener('click', () => this.previousSlide());
+          this.nextBtn.addEventListener('click', () => this.nextSlide());
+
+          this.indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => this.goToSlide(index));
+          });
+        }
+
+        generateFixedMatrix() {
+          return [
+            [0, 3, 0, 0, 0, 0, 0, 0],
+            [3, 0, 1, 0, 0, 0, 0, 0],
+            [0, 1, 0, 7, 5, 0, 0, 0],
+            [0, 0, 7, 0, 2, 0, 0, 0],
+            [0, 0, 5, 2, 0, 3, 1, 0],
+            [0, 0, 0, 0, 3, 0, 4, 0],
+            [0, 0, 0, 0, 1, 4, 0, 2],
+            [0, 0, 0, 0, 0, 0, 2, 0]
+          ];
+        }
+
+        renderMap() {
+          this.mapGrid.innerHTML = '';
+          const size = this.currentMatrix.length;
+
+          for (let i = 0; i < size; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'map-cell';
+            cell.dataset.node = i;
+
+            if (i === 0) {
+              cell.innerHTML = '🏠';
+              cell.title = 'Condado (Início - Nó 0)';
+              cell.classList.add('start');
+            } else if (i === size - 1) {
+              cell.innerHTML = '🏔️';
+              cell.title = 'Destino Final (Nó ' + i + ')';
+              cell.classList.add('destination');
+            } else {
+              cell.innerHTML = `📍<br><small>${i}</small>`;
+              cell.title = `Local ${i}`;
+            }
+
+            // Mostrar conexões do nó
+            const connections = [];
+            for (let j = 0; j < size; j++) {
+              if (this.currentMatrix[i][j] > 0) {
+                connections.push(`${j}(${this.currentMatrix[i][j]})`);
+              }
+            }
+
+            if (connections.length > 0) {
+              cell.title += `\nConexões: ${connections.join(', ')}`;
+            }
+
+            this.mapGrid.appendChild(cell);
+          }
+        }
+
+        dijkstra() {
+          const n = this.currentMatrix.length;
+          const distances = new Array(n).fill(Infinity);
+          const previous = new Array(n).fill(null);
+          const visited = new Array(n).fill(false);
+
+          distances[0] = 0; // Começar no nó 0
+
+          for (let count = 0; count < n - 1; count++) {
+            // Encontrar o nó não visitado com menor distância
+            let minDistance = Infinity;
+            let minIndex = -1;
+
+            for (let v = 0; v < n; v++) {
+              if (!visited[v] && distances[v] < minDistance) {
+                minDistance = distances[v];
+                minIndex = v;
+              }
+            }
+
+            if (minIndex === -1) break; // Não há mais nós alcançáveis
+
+            visited[minIndex] = true;
+
+            // Atualizar distâncias dos vizinhos não visitados
+            for (let v = 0; v < n; v++) {
+              if (
+                !visited[v] &&
+                this.currentMatrix[minIndex][v] > 0 &&
+                distances[minIndex] !== Infinity &&
+                distances[minIndex] + this.currentMatrix[minIndex][v] < distances[v]
+              ) {
+                distances[v] = distances[minIndex] + this.currentMatrix[minIndex][v];
+                previous[v] = minIndex;
+              }
+            }
+          }
+
+          // Reconstruir caminho do nó final (n-1) ao inicial (0)
+          const path = [];
+          let current = n - 1;
+
+          while (current !== null) {
+            path.unshift(current);
+            current = previous[current];
+          }
+
+          // Verificar se há caminho válido
+          if (path[0] !== 0) {
+            return { distance: Infinity, path: [] };
+          }
+
+          return {
+            distance: distances[n - 1],
+            path: path
+          };
+        }
+
+        async startJourney() {
+          if (this.isAnimating) return;
+
+          this.isAnimating = true;
+          this.startJourneyBtn.disabled = true;
+          this.resultContainer.classList.add('calculating');
+          this.resultValue.innerHTML = '<div class="loading-spinner"></div>';
+
+          // Simular processamento
+          await new Promise(resolve => setTimeout(resolve, 2000));
+
+          const result = this.dijkstra();
+          this.shortestDistance = result.distance;
+          this.shortestPath = result.path;
+
+          this.resultContainer.classList.remove('calculating');
+
+          if (this.shortestPath.length > 0 && this.shortestDistance !== Infinity) {
+            await this.animateJourney();
+            this.showResult();
+          } else {
+            this.resultValue.textContent = '∞';
+            this.resultValue.style.color = '#e74c3c';
+            this.pathSteps.innerHTML =
+              '<div style="color: #e74c3c; text-align: center; padding: 10px;">❌ Não há caminho disponível!</div>';
+            this.journeyInfo.style.display = 'block';
+          }
+
+          this.startJourneyBtn.disabled = false;
+          this.isAnimating = false;
+        }
+
+        async animateJourney() {
+          this.journeyInfo.style.display = 'block';
+          this.pathSteps.innerHTML = '';
+
+          // Limpar animações anteriores
+          document.querySelectorAll('.map-cell').forEach(cell => {
+            cell.classList.remove('path', 'hobbit');
+          });
+
+          for (let i = 0; i < this.shortestPath.length; i++) {
+            const nodeIndex = this.shortestPath[i];
+            const cell = this.mapGrid.children[nodeIndex];
+
+            // Animar célula do caminho
+            if (!cell.classList.contains('start') && !cell.classList.contains('destination')) {
+              cell.classList.add('path');
+            }
+
+            // Adicionar passo da jornada
+            const stepDiv = document.createElement('div');
+            stepDiv.className = 'path-step';
+            stepDiv.style.animationDelay = `${i * 0.1}s`;
+
+            let stepText = '';
+            if (i === 0) {
+              stepText = `🏠 Condado (Nó ${nodeIndex})`;
+            } else if (i === this.shortestPath.length - 1) {
+              stepText = `🏔️ Destino (Nó ${nodeIndex})`;
+            } else {
+              const prevNode = this.shortestPath[i - 1];
+              const travelDays = this.currentMatrix[prevNode][nodeIndex];
+              stepText = `📍 Nó ${nodeIndex} (+${travelDays} dias)`;
+            }
+
+            stepDiv.innerHTML = `${i + 1}. ${stepText}`;
+            this.pathSteps.appendChild(stepDiv);
+
+            await new Promise(resolve => setTimeout(resolve, 600));
+          }
+
+          // Animar hobbit no último passo
+          const lastNodeIndex = this.shortestPath[this.shortestPath.length - 1];
+          const lastCell = this.mapGrid.children[lastNodeIndex];
+          lastCell.classList.add('hobbit');
+        }
+
+        showResult() {
+          this.resultValue.textContent = this.shortestDistance === Infinity ? '∞' : this.shortestDistance;
+          this.resultValue.style.color = this.shortestDistance === Infinity ? '#e74c3c' : '#fff';
+        }
+
+        updateMap() {
+          // Método removido - matriz é fixa
+        }
+
+        reset() {
+          this.shortestPath = [];
+          this.shortestDistance = Infinity;
+          this.isAnimating = false;
+
+          // Limpar classes de animação
+          document.querySelectorAll('.map-cell').forEach(cell => {
+            cell.classList.remove('path', 'hobbit');
+          });
+
+          this.journeyInfo.style.display = 'none';
+          this.resultContainer.classList.remove('calculating');
+          this.resultValue.textContent = '-';
+          this.resultValue.style.color = '#fff';
+          this.startJourneyBtn.disabled = false;
+        }
+
+        // Carousel methods
+        startCarousel() {
+          setInterval(() => {
+            this.nextSlide();
+          }, 5000);
+        }
+
+        nextSlide() {
+          const slides = document.querySelectorAll('.carousel-slide');
+          const indicators = document.querySelectorAll('.indicator');
+
+          slides[this.currentSlide].classList.remove('active');
+          indicators[this.currentSlide].classList.remove('active');
+
+          this.currentSlide = (this.currentSlide + 1) % slides.length;
+
+          slides[this.currentSlide].classList.add('active');
+          indicators[this.currentSlide].classList.add('active');
+        }
+
+        previousSlide() {
+          const slides = document.querySelectorAll('.carousel-slide');
+          const indicators = document.querySelectorAll('.indicator');
+
+          slides[this.currentSlide].classList.remove('active');
+          indicators[this.currentSlide].classList.remove('active');
+
+          this.currentSlide = this.currentSlide === 0 ? slides.length - 1 : this.currentSlide - 1;
+
+          slides[this.currentSlide].classList.add('active');
+          indicators[this.currentSlide].classList.add('active');
+        }
+
+        goToSlide(index) {
+          const slides = document.querySelectorAll('.carousel-slide');
+          const indicators = document.querySelectorAll('.indicator');
+
+          slides[this.currentSlide].classList.remove('active');
+          indicators[this.currentSlide].classList.remove('active');
+
+          this.currentSlide = index;
+
+          slides[this.currentSlide].classList.add('active');
+          indicators[this.currentSlide].classList.add('active');
+        }
+      }
+
+      // Inicializar o jogo quando a página carregar
+      document.addEventListener('DOMContentLoaded', () => {
+        new HobbitJourney();
+      });
+    </script>
+  </body>
+</html>
